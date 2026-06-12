@@ -1,26 +1,27 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 
 const Api = () => {
-    const [data, setData] = useState(0);
-  const Api = async () => {
-    try {
-      const URL = ""
-      const response = await fetch(URL);
-      const data = response.json();
-      console.log(data)
-      setData({
+  const [show, setShow] = useState(false);
 
+  const api = async () => {
+    try {
+      const URL = "http://localhost:8000/api/test";
+      const response = await fetch(URL);
+      const data = await response.json();
+      console.log(data);
+      setShow({
+        message:data.message,
       })
     } catch (error) {
-        console.log("Error found in api.");
+      console.log("Error found");
     }
   };
+    useEffect(()=>{
+api();
+    },[])
   return (
     <div>
-      <h1>Hi Suman</h1>
-      {/* <button onClick={()=>{setData(data+1)}}>Click</button>
-      <button onClick={()=>{setData(0)  }}>Reset</button> */}
-
+      <h1>{show.message} </h1>
     </div>
   );
 };

@@ -8,9 +8,6 @@ function App() {
   return (
     <>
     <Api/>
-      <h1>Hellow from chiranjivi...</h1>
-      
-          
              
     </>
   )
